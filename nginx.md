@@ -1,0 +1,7 @@
+
+/etc/nginx/sites-available/default - change default
+
+/etc/nginx/sites-available/<your_conf>
+ln -s /etc/nginx/sites-available/<your_conf> /etc/nginx/sites-enabled/<your_conf>
+
+/etc/nginx/conf.d/<your_conf>.conf
