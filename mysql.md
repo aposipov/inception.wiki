@@ -13,6 +13,7 @@
 Создание пользователя: CREATE USER 'username'@'ip_address(% если айпи не важен)' IDENTIFIED BY 'password';  
 Дать пользователю все права: GRANT ALL PRIVILEGES ON db_name.* TO 'username'@'ip_address';  
 Список пользователей: SELECT user, host FROM mysql.user;  
+Команда перечитать привилегии: FLUSH PRIVILEGES;  
 Выход из MySQL: exit  
 
 mysql> SHOW DATABASES;  
@@ -20,3 +21,4 @@ mysql> SHOW TABLES;
 mysql> USE mysql;  
 mysql> SELECT user FROM user;  
 mysql> SHOW GRANTS FOR %username%;  
+mysql> SELECT SESSION_USER();  
