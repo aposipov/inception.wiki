@@ -15,8 +15,8 @@
 Список пользователей: SELECT user, host FROM mysql.user;  
 Выход из MySQL: exit  
 
-mysql> SHOW DATABASES;
-mysql> SHOW TABLES; 
+mysql> SHOW DATABASES;  
+mysql> SHOW TABLES;  
 mysql> USE mysql;  
 mysql> SELECT user FROM user;  
 mysql> SHOW GRANTS FOR %username%;  
