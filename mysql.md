@@ -10,7 +10,7 @@
 Вход в MySQL: mysql -u root -p  
 Создание базы данных: CREATE DATABASE db_name;  
 Посмотреть список баз данных: SHOW DATABASES;  
-Создание пользователя: CREATE USER 'username'@'ip_address' IDENTIFIED BY 'password';  
+Создание пользователя: CREATE USER 'username'@'ip_address(% если айпи не важен)' IDENTIFIED BY 'password';  
 Дать пользователю все права: GRANT ALL PRIVILEGES ON db_name.* TO 'username'@'ip_address';  
 Список пользователей: SELECT user, host FROM mysql.user;  
 Выход из MySQL: exit  
