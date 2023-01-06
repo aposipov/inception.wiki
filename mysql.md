@@ -14,7 +14,9 @@
 Дать пользователю все права: GRANT ALL PRIVILEGES ON db_name.* TO 'username'@'ip_address';  
 Список пользователей: SELECT user, host FROM mysql.user;  
 Выход из MySQL: exit  
-  
-mysql>use mysql;  
-mysql>select user from user;  
-mysql>show grants for %username%;  
+
+mysql> SHOW DATABASES;
+mysql> SHOW TABLES; 
+mysql> USE mysql;  
+mysql> SELECT user FROM user;  
+mysql> SHOW GRANTS FOR %username%;  
