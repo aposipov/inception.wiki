@@ -1,73 +1,73 @@
-version: '3.9'
+version: '3.9'  
 
-services:
+services:  
 
-  nginx:
-    build: ./requirements/nginx
-    image: ft_nginx
-    container_name: nginx
-    depends_on:
-      - wordpress
-    restart: always
-    volumes:
-      - wp-data:/var/www/wordpress
-    networks:
-      - api
-    ports:
-      - "443:443"
+  nginx:  
+    build: ./requirements/nginx  
+    image: ft_nginx  
+    container_name: nginx  
+    depends_on:  
+      - wordpress  
+    restart: always  
+    volumes:  
+      - wp-data:/var/www/wordpress  
+    networks:  
+      - api  
+    ports:  
+      - "443:443"  
     
-  mariadb:
-    build: ./requirements/mariadb
-    image: ft_mariadb
-    container_name: mariadb
-    restart: always
-    env_file:
-      - .env
-    volumes:
-      - db-data:/var/lib/mysql
-    networks:
-      - api
+  mariadb:  
+    build: ./requirements/mariadb  
+    image: ft_mariadb  
+    container_name: mariadb  
+    restart: always  
+    env_file:  
+      - .env  
+    volumes:  
+      - db-data:/var/lib/mysql  
+    networks:  
+      - api  
   
-  wordpress:
-    build: ./requirements/wordpress
-    image: ft_wordpress
-    container_name: wordpress
-    depends_on:
-      - mariadb
-    restart: always
-    volumes:
-      - wp-data:/var/www/wordpress
-    env_file:
-      - .env
-    networks:
-      - api
+  wordpress:  
+    build: ./requirements/wordpress  
+    image: ft_wordpress  
+    container_name: wordpress  
+    depends_on:  
+      - mariadb  
+    restart: always  
+    volumes:  
+      - wp-data:/var/www/wordpress  
+    env_file:  
+      - .env  
+    networks:  
+      - api  
 
-  ftp:
-    build: ./requirements/bonus/ftp
-    image: ft_ftp
-    container_name: ftp
-    restart: always
-    volumes:
-      - wp-data:/var/www/wordpress
-    env_file:
-      - .env
-    networks:
-      - api
-    ports:
-      - "21:21"
-      - "21100-21110:21100-21110"
-
-  adminer:
-    build: ./requirements/bonus/adminer
-    image: ft_adminer
-    container_name: adminer
-    depends_on:
-      - mariadb
-    restart: always
-    volumes:
-      - wp-data:/var/www/wordpress
-    networks:
-      - api
+  ftp:  
+    build: ./requirements/bonus/ftp  
+    image: ft_ftp  
+    container_name: ftp  
+    restart: always  
+    volumes:  
+      - wp-data:/var/www/wordpress  
+    env_file:  
+      - .env  
+    networks:  
+      - api  
+    ports:  
+      - "21:21"  
+      - "21100-21110:21100-21110"  
+ 
+  adminer:  
+    build: ./requirements/bonus/adminer  
+    image: ft_adminer  
+    container_name: adminer  
+    depends_on:  
+      - mariadb  
+    restart: always  
+    volumes:  
+      - wp-data:/var/www/wordpress  
+    networks:  
+      - api  
 
   redis:
     build: ./requirements/bonus/redis
